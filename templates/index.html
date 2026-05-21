@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitob Do'koni</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: #f4f4f4;
+        }
+
+        header{
+            background: #1e293b;
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1{
+            font-size: 32px;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color: gold;
+        }
+
+        .hero{
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1400') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h2{
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero p{
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .hero button{
+            padding: 15px 35px;
+            border: none;
+            background: gold;
+            color: black;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover{
+            background: orange;
+        }
+
+        .books{
+            padding: 60px 50px;
+        }
+
+        .books h2{
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 40px;
+            color: #1e293b;
+        }
+
+        .book-container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 30px;
+        }
+
+        .book{
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .book:hover{
+            transform: translateY(-10px);
+        }
+
+        .book img{
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .book-content{
+            padding: 20px;
+        }
+
+        .book-content h3{
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .book-content p{
+            color: gray;
+            margin-bottom: 15px;
+        }
+
+        .price{
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .book-content button{
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #1e293b;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .book-content button:hover{
+            background: #334155;
+        }
+
+        .about{
+            background: white;
+            padding: 70px 50px;
+            text-align: center;
+        }
+
+        .about h2{
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .about p{
+            max-width: 800px;
+            margin: auto;
+            font-size: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        footer{
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        @media(max-width:768px){
+            .hero h2{
+                font-size: 38px;
+            }
+
+            header{
+                flex-direction: column;
+            }
+
+            nav{
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>📚 Kitob Do'koni</h1>
+
+        <nav>
+            <a href="#">Bosh sahifa</a>
+            <a href="{%url 'list'%}">Kitoblar</a>
+            <a href="{% url 'create_book' %}">Kitob Qo'shish</a>
+            <a href="#">Aloqa</a>
+        </nav>
+    </header>
+    
+</form>
+
+    <section class="hero">
+        <h2>Eng yaxshi kitoblar shu yerda</h2>
+        <p>Bilim olish uchun eng zo'r kitoblarni tanlang</p>
+        <button>Xarid qilish</button>
+    </section>
+
+    <section class="books">
+        <h2>Mashhur Kitoblar</h2>
+
+        <div class="book-container">
+
+            <div class="book">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=1200" alt="">
+                
+                <div class="book-content">
+                    <h3>Python Dasturlash</h3>
+                    <p>Dasturlashni o'rganish uchun zo'r kitob.</p>
+                    <div class="price">120 000 so'm</div>
+                    <button>Sotib olish</button>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1200" alt="">
+                
+                <div class="book-content">
+                    <h3>Motivatsiya</h3>
+                    <p>Hayotda muvaffaqiyatga erishish uchun.</p>
+                    <div class="price">95 000 so'm</div>
+                    <button>Sotib olish</button>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200" alt="">
+                
+                <div class="book-content">
+                    <h3>Biznes Sirlari</h3>
+                    <p>Biznes va marketing bo'yicha foydali kitob.</p>
+                    <div class="price">150 000 so'm</div>
+                    <button>Sotib olish</button>
+                </div>
+            </div>
+
+            <div class="book">
+                <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=1200" alt="">
+                
+                <div class="book-content">
+                    <h3>Frontend Web</h3>
+                    <p>HTML, CSS va JavaScript kurs kitobi.</p>
+                    <div class="price">130 000 so'm</div>
+                    <button>Sotib olish</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>Biz haqimizda</h2>
+
+        <p>
+            Bizning kitob platformamiz orqali siz eng yangi va mashhur 
+            kitoblarni online xarid qilishingiz mumkin. Platformamiz 
+            o'quvchilar uchun qulay va zamonaviy dizaynda yaratilgan.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 Kitob Do'koni | Barcha huquqlar himoyalangan</p>
+    </footer>
+
+</body>
+</html>

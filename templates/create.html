@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Book</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card{
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        input, textarea{
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .top-links{
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .top-links a{
+            text-decoration: none;
+            color: #3b82f6;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="top-links">
+        <a href="/">🏠 Bosh sahifa</a>
+        <a href="{% url 'list' %}">📚 Kitoblar</a>
+    </div>
+
+    <h1>📚 Kitob qo‘shish</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="text" name="title" placeholder="Title">
+        <input type="text" name="author" placeholder="Author">
+        <input type="number" name="price" placeholder="Price">
+        <textarea name="description" placeholder="Description"></textarea>
+
+        <input type="file" name="image">
+
+        <button type="submit">Saqlash</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

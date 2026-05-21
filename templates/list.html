@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitoblar ro‘yxati</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 20px;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1e293b;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .navbar a{
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover{
+            background: #334155;
+        }
+
+        h1{
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+
+        /* CONTAINER */
+        .container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* CARD */
+        .card{
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: 0.3s;
+            max-width: 250px;
+            margin: auto;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+        }
+
+        /* IMAGE */
+        .card img{
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* CONTENT */
+        .content{
+            padding: 30px;
+        }
+
+        .title{
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #111827;
+        }
+
+        .price{
+            color: green;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .desc{
+            color: #555;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .author{
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .date{
+            font-size: 11px;
+            color: gray;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div style="color:white; font-size:18px;">📚 Book Shop</div>
+
+    <div>
+        <a href="/">🏠 Bosh sahifa</a>
+        <a href="/products/create/">➕ Kitob qo‘shish</a>
+    </div>
+</div>
+
+<h1>📚 Kitoblar ro‘yxati</h1>
+
+<div class="container">
+
+    {% for books in book %}
+
+    <div class="card">
+
+        {% if books.image %}
+            <img src="{{ books.image.url }}" alt="book image">
+        {% else %}
+            <img src="https://via.placeholder.com/300x200" alt="no image">
+        {% endif %}
+
+        <div class="content">
+
+            <div class="title">{{ books.title }}</div>
+
+            <div class="price">{{ books.price }} so‘m</div>
+
+            <div class="desc">{{ books.description }}</div>
+
+            <div class="author">✍️ {{ books.author }}</div>
+
+            <div class="date">📅 {{ books.created_at }}</div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
